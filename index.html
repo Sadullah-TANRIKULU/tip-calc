@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tip Calculator</title>
+    <link
+      rel="shortcut icon"
+      href="./assets/percentage.png"
+      type="image/x-icon"
+    />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      main {
+        font-family: "Kanit", sans-serif;
+        font-weight: 400;
+        font-style: normal;
+        width: 100%;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+      input:read-only {
+        background-color: #eefa88;
+      }
+      input,
+      button {
+        cursor: pointer;
+      }
+
+      .button-5 {
+        align-items: center;
+        background-clip: padding-box;
+        background-color: #fa6400;
+        border: 1px solid transparent;
+        border-radius: 0.25rem;
+        box-shadow: rgba(0, 0, 0, 0.02) 0 1px 3px 0;
+        box-sizing: border-box;
+        color: #fff;
+        cursor: pointer;
+        display: inline-flex;
+        font-family: system-ui, -apple-system, system-ui, "Helvetica Neue",
+          Helvetica, Arial, sans-serif;
+        font-size: 16px;
+        font-weight: 600;
+        justify-content: center;
+        line-height: 1.25;
+        margin: 0;
+        min-height: 3rem;
+        padding: calc(0.875rem - 1px) calc(1.5rem - 1px);
+        position: relative;
+        text-decoration: none;
+        transition: all 250ms;
+        user-select: none;
+        -webkit-user-select: none;
+        touch-action: manipulation;
+        vertical-align: baseline;
+        width: auto;
+      }
+
+      .button-5:hover,
+      .button-5:focus {
+        background-color: #fb8332;
+        box-shadow: rgba(0, 0, 0, 0.1) 0 4px 12px;
+      }
+
+      .button-5:hover {
+        transform: translateY(-1px);
+      }
+
+      .button-5:active {
+        background-color: #c85000;
+        box-shadow: rgba(0, 0, 0, 0.06) 0 2px 4px;
+        transform: translateY(0);
+      }
+
+      form {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 100vw;
+      }
+
+      .inp {
+        position: relative;
+        margin: auto;
+        width: 100%;
+        max-width: 280px;
+        height: 53px;
+      }
+      .inp .border {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        height: 18px;
+        fill: none;
+      }
+      .inp .border path {
+        stroke: #c8ccd4;
+        stroke-width: 2;
+      }
+      .inp .border path d {
+        transition: all 0.2s ease;
+      }
+      .inp .check {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        fill: none;
+        transform: translate(0, 9px) scale(0);
+        transition: all 0.3s cubic-bezier(0.5, 0.9, 0.25, 1.3);
+        transition-delay: 0.15s;
+      }
+      .inp .check path {
+        stroke: #07f;
+        stroke-width: 2;
+      }
+      .inp input {
+        -webkit-appearance: none;
+        width: 100%;
+        border: 0;
+        font-family: inherit;
+        padding: 0;
+        height: 48px;
+        font-size: 16px;
+        font-weight: 500;
+        background: none;
+        border-radius: 0;
+        color: #223254;
+        transition: all 0.15s ease;
+      }
+      .inp input:focus {
+        outline: none;
+      }
+      .inp input:focus + .border path {
+        stroke: #07f;
+      }
+      .inp input:valid + .border path {
+        animation: elasticInput 0.8s ease forwards;
+      }
+      .inp input:valid + .border + .check {
+        transform: translate(0, 0) scale(1);
+      }
+      ::placeholder {
+        color: #9098a9;
+      }
+      @-moz-keyframes elasticInput {
+        33% {
+          d: path(
+            "M0,12 L226,12 C220,12 220.666667,12 228,12 C239,12 245,1 253,1 C261,1 268,12 278,12 C284.666667,12 285.333333,12 280,12"
+          );
+        }
+        66% {
+          d: path(
+            "M0,12 L226,12 C220,12 220.666667,12 228,12 C239,12 245,17 253,17 C261,17 268,12 278,12 C284.666667,12 285.333333,12 280,12"
+          );
+        }
+      }
+      @-webkit-keyframes elasticInput {
+        33% {
+          d: path(
+            "M0,12 L226,12 C220,12 220.666667,12 228,12 C239,12 245,1 253,1 C261,1 268,12 278,12 C284.666667,12 285.333333,12 280,12"
+          );
+        }
+        66% {
+          d: path(
+            "M0,12 L226,12 C220,12 220.666667,12 228,12 C239,12 245,17 253,17 C261,17 268,12 278,12 C284.666667,12 285.333333,12 280,12"
+          );
+        }
+      }
+      @-o-keyframes elasticInput {
+        33% {
+          d: path(
+            "M0,12 L226,12 C220,12 220.666667,12 228,12 C239,12 245,1 253,1 C261,1 268,12 278,12 C284.666667,12 285.333333,12 280,12"
+          );
+        }
+        66% {
+          d: path(
+            "M0,12 L226,12 C220,12 220.666667,12 228,12 C239,12 245,17 253,17 C261,17 268,12 278,12 C284.666667,12 285.333333,12 280,12"
+          );
+        }
+      }
+      @keyframes elasticInput {
+        33% {
+          d: path(
+            "M0,12 L226,12 C220,12 220.666667,12 228,12 C239,12 245,1 253,1 C261,1 268,12 278,12 C284.666667,12 285.333333,12 280,12"
+          );
+        }
+        66% {
+          d: path(
+            "M0,12 L226,12 C220,12 220.666667,12 228,12 C239,12 245,17 253,17 C261,17 268,12 278,12 C284.666667,12 285.333333,12 280,12"
+          );
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>
+        <img src="./assets/percentage.png" alt="percentage sign" width="50" />
+        Tip Calculater
+      </h1>
+      <form>
+        <label for="inp" class="inp">
+          <input
+            type="number"
+            id="bill-amount"
+            placeholder="bill amount"
+            pattern=".{6,}"
+            required
+          />
+          <svg width="280px" height="18px" viewBox="0 0 280 18" class="border">
+            <path
+              d="M0,12 L223.166144,12 C217.241379,12 217.899687,12 225.141066,12 C236.003135,12 241.9279,12 249.827586,12 C257.727273,12 264.639498,12 274.514107,12 C281.097179,12 281.755486,12 276.489028,12"
+            ></path>
+          </svg>
+          <svg width="14px" height="12px" viewBox="0 0 14 12" class="check">
+            <path d="M1 7 5.5 11 L13 1"></path>
+          </svg>
+        </label>
+
+        <label for="inp" class="inp">
+          <input
+            type="number"
+            id="tip-rate"
+            placeholder="tip-rate"
+            pattern=".{6,}"
+            required
+          />
+          <svg width="280px" height="18px" viewBox="0 0 280 18" class="border">
+            <path
+              d="M0,12 L223.166144,12 C217.241379,12 217.899687,12 225.141066,12 C236.003135,12 241.9279,12 249.827586,12 C257.727273,12 264.639498,12 274.514107,12 C281.097179,12 281.755486,12 276.489028,12"
+            ></path>
+          </svg>
+          <svg width="14px" height="12px" viewBox="0 0 14 12" class="check">
+            <path d="M1 7 5.5 11 L13 1"></path>
+          </svg>
+        </label>
+
+        <label for="inp" class="inp">
+          <input
+            type="number"
+            id="calculated-tip"
+            placeholder="calculated-tip"
+            pattern=".{6,}"
+            readonly
+          />
+          <svg width="280px" height="18px" viewBox="0 0 280 18" class="border">
+            <path
+              d="M0,12 L223.166144,12 C217.241379,12 217.899687,12 225.141066,12 C236.003135,12 241.9279,12 249.827586,12 C257.727273,12 264.639498,12 274.514107,12 C281.097179,12 281.755486,12 276.489028,12"
+            ></path>
+          </svg>
+          <svg width="14px" height="12px" viewBox="0 0 14 12" class="check">
+            <path d="M1 7 5.5 11 L13 1"></path>
+          </svg>
+        </label>
+
+        <label for="inp" class="inp">
+          <input
+            type="number"
+            id="total"
+            placeholder="total"
+            pattern=".{6,}"
+            readonly
+          />
+          <svg width="280px" height="18px" viewBox="0 0 280 18" class="border">
+            <path
+              d="M0,12 L223.166144,12 C217.241379,12 217.899687,12 225.141066,12 C236.003135,12 241.9279,12 249.827586,12 C257.727273,12 264.639498,12 274.514107,12 C281.097179,12 281.755486,12 276.489028,12"
+            ></path>
+          </svg>
+          <svg width="14px" height="12px" viewBox="0 0 14 12" class="check">
+            <path d="M1 7 5.5 11 L13 1"></path>
+          </svg>
+        </label>
+
+        <button class="button-5" id="btn" role="button">Calculate</button>
+      </form>
+    </main>
+    <script>
+      const billAmountEl = document.getElementById("bill-amount");
+      const tipRateEl = document.getElementById("tip-rate");
+      const calculatedTipEl = document.getElementById("calculated-tip");
+      const totalEl = document.getElementById("total");
+      const calculateBtn = document.getElementById("btn");
+
+      calculateBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+
+        const billAmount = parseFloat(billAmountEl.value) || 0;
+        const tipRate = parseFloat(tipRateEl.value) || 0;
+        console.log(tipRate);
+
+        const tip = billAmount * (tipRate / 100);
+        const total = billAmount + tip;
+
+        calculatedTipEl.value = tip.toFixed(3);
+        totalEl.value = total.toFixed(3);
+
+        // Logging for debug
+        console.log("billamount: ", billAmount);
+        console.log("tiprate: ", tipRate);
+        console.log("calculatedtip: ", tip);
+        console.log("total: ", total);
+      });
+    </script>
+  </body>
+</html>
